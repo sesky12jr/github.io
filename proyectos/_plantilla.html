@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Título del proyecto, proyecto de Faiver Salas</title>
+  <meta name="description" content="Resumen del proyecto en una frase.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 0v32' stroke='%23C2540A' stroke-width='6'/%3E%3Cpath d='M12 0v32' stroke='%231B8149' stroke-width='6'/%3E%3Cpath d='M21 0v32' stroke='%231C5DB8' stroke-width='6'/%3E%3Cpath d='M29 0v32' stroke='%2380502F' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<!-- Color de la página: naranja, verde o azul (el del área). Si el proyecto no está en GitHub, borra el enlace "repo". -->
+<body class="azul" data-raiz="../">
+
+<header class="barra">
+  <div class="marco">
+    <a class="marca" href="../index.html">Faiver Salas</a>
+    <nav aria-label="Principal">
+      <details class="desplegable">
+        <summary>Proyectos</summary>
+        <div class="panel" data-areas></div>
+      </details>
+      <a href="../contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="marco">
+  <article class="ficha">
+    <div class="par"></div>
+    <div class="cabecera">
+      <h1 class="titulo">Título del proyecto</h1>
+      <p class="fecha">Mes y año, con quién lo hiciste</p>
+    </div>
+    <div class="rejilla">
+      <div>
+        <div class="texto">
+          <p>Qué es y qué problema resuelve, en una o dos frases.</p>
+          <p>Cuál fue tu parte.</p>
+        </div>
+        <dl class="datos">
+          <div><dt>Hecho con</dt><dd>Tecnologías</dd></div>
+          <div><dt>Probado en</dt><dd>Dónde</dd></div>
+        </dl>
+        <a class="repo" href="https://github.com/sesky12jr/nombre-del-repositorio">Ver el código en GitHub</a>
+      </div>
+      <figure class="esquema">
+        <img src="../imagenes/mi-captura.png" alt="Describe la imagen">
+        <figcaption>Explica qué se ve.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="seccion rejilla">
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+      <li><div><b>Primer paso</b><span>Qué ocurre.</span></div></li>
+      <li><div><b>Segundo paso</b><span>Qué ocurre.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Problemas que resolví</h2>
+    <div class="puntos">
+      <div><h3>Problema</h3><p>Cómo lo solucionaste.</p></div>
+    </div>
+  </section>
+
+  <p class="volver"><a href="../index.html">Ver todos los proyectos</a></p>
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <p>Faiver Salas</p>
+    <nav aria-label="Pie">
+      <a href="../contacto.html">Contacto</a>
+      <a href="https://github.com/sesky12jr">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/proyectos.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>

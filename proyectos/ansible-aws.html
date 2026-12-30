@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansible en AWS, proyecto de Faiver Salas</title>
+  <meta name="description" content="Playbooks de Ansible que preparan servidores web en AWS EC2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 0v32' stroke='%23C2540A' stroke-width='6'/%3E%3Cpath d='M12 0v32' stroke='%231B8149' stroke-width='6'/%3E%3Cpath d='M21 0v32' stroke='%231C5DB8' stroke-width='6'/%3E%3Cpath d='M29 0v32' stroke='%2380502F' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="azul" data-raiz="../">
+
+<header class="barra">
+  <div class="marco">
+    <a class="marca" href="../index.html">Faiver Salas</a>
+    <nav aria-label="Principal">
+      <details class="desplegable">
+        <summary>Proyectos</summary>
+        <div class="panel" data-areas></div>
+      </details>
+      <a href="../contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="marco">
+  <article class="ficha">
+    <div class="par"></div>
+    <div class="cabecera">
+      <h1 class="titulo">Servidores web en AWS con Ansible</h1>
+      <p class="fecha">Mayo de 2026</p>
+    </div>
+    <div class="rejilla">
+      <div>
+        <div class="texto">
+          <p>Tres playbooks que preparan varias instancias EC2 desde un solo equipo, sin entrar en cada máquina a configurarla a mano.</p>
+          <p>El inventario agrupa los servidores, así que añadir uno nuevo es escribir su dirección en una línea más.</p>
+        </div>
+        <dl class="datos">
+          <div><dt>Hecho con</dt><dd>Ansible, AWS EC2, SSH y Apache</dd></div>
+          <div><dt>Pensado para</dt><dd>Amazon Linux y Red Hat</dd></div>
+        </dl>
+        <a class="repo" href="https://github.com/sesky12jr/ansible-aws">Ver el código en GitHub</a>
+      </div>
+      <figure class="esquema">
+        <ol class="pasos">
+          <li><div><b>create_user.yml</b><span>Crea el usuario ansible con permisos de sudo.</span></div></li>
+          <li><div><b>distribute_key.yml</b><span>Copia la clave pública para entrar sin contraseña.</span></div></li>
+          <li><div><b>install_apache.yml</b><span>Instala Apache y lo deja activo en cada arranque.</span></div></li>
+        </ol>
+        <div class="tres">
+          <div class="nodo mio"><b>EC2</b><span>Apache</span></div>
+          <div class="nodo mio"><b>EC2</b><span>Apache</span></div>
+          <div class="nodo mio"><b>EC2</b><span>Apache</span></div>
+        </div>
+        <figcaption>Los playbooks se ejecutan en este orden sobre todo el grupo de servidores.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="seccion rejilla">
+    <h2>Cómo se comprueba</h2>
+    <div class="puntos">
+      <div><h3>Conexión</h3><p>El módulo ping de Ansible confirma que el usuario nuevo entra con su clave en todos los servidores.</p></div>
+      <div><h3>Servicio</h3><p>Una sola orden pregunta a todas las máquinas si Apache está activo.</p></div>
+      <div><h3>Navegador</h3><p>Se abre la dirección pública de cada instancia por HTTP.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Seguridad</h2>
+    <div class="puntos">
+      <div><h3>Acceso con clave SSH</h3><p>La clave pública se copia a los servidores y la privada nunca sale del equipo de control.</p></div>
+      <div><h3>Puertos justos</h3><p>El repositorio recomienda limitar SSH a direcciones de confianza y abrir solo HTTP para la web.</p></div>
+      <div><h3>Sudo sin contraseña, con cuidado</h3><p>Hace falta para automatizar, así que solo debe usarse en servidores controlados.</p></div>
+    </div>
+  </section>
+
+  <p class="volver"><a href="../index.html">Ver todos los proyectos</a></p>
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <p>Faiver Salas</p>
+    <nav aria-label="Pie">
+      <a href="../contacto.html">Contacto</a>
+      <a href="https://github.com/sesky12jr">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/proyectos.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>

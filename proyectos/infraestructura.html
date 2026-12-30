@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infraestructura en capas, proyecto de Faiver Salas</title>
+  <meta name="description" content="Red con router, DMZ e intranet para alojar una aplicación web en PHP.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 0v32' stroke='%23C2540A' stroke-width='6'/%3E%3Cpath d='M12 0v32' stroke='%231B8149' stroke-width='6'/%3E%3Cpath d='M21 0v32' stroke='%231C5DB8' stroke-width='6'/%3E%3Cpath d='M29 0v32' stroke='%2380502F' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="verde" data-raiz="../">
+
+<header class="barra">
+  <div class="marco">
+    <a class="marca" href="../index.html">Faiver Salas</a>
+    <nav aria-label="Principal">
+      <details class="desplegable">
+        <summary>Proyectos</summary>
+        <div class="panel" data-areas></div>
+      </details>
+      <a href="../contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="marco">
+  <article class="ficha">
+    <div class="par"></div>
+    <div class="cabecera">
+      <h1 class="titulo">Infraestructura de red en capas</h1>
+      <p class="fecha">Noviembre y diciembre de 2026, con Elian, Daniel y Elias</p>
+    </div>
+    <div class="rejilla">
+      <div>
+        <div class="texto">
+          <p>Una red completa en máquinas virtuales para alojar una aplicación web. El router separa la zona expuesta de la intranet, donde están la base de datos, el DNS y el DHCP.</p>
+          <p>Yo me encargué del servidor web con Apache y PHP, de la aplicación y de los clientes Linux y Windows.</p>
+        </div>
+        <dl class="datos">
+          <div><dt>Hecho con</dt><dd>Ubuntu Server, Netplan, iptables, Apache, PHP, MySQL, dnsmasq y vsftpd</dd></div>
+          <div><dt>Organización</dt><dd>Tres sprints planificados en ProofHub</dd></div>
+        </dl>
+        <a class="repo" href="https://github.com/sesky12jr/Infraestructura-peque-a">Ver el código en GitHub</a>
+      </div>
+      <figure class="esquema">
+        <div class="nodo"><b>Router R-N02</b><span>NAT y salida a internet</span></div>
+        <div class="dos redes">
+          <div>
+            <div class="hilo"></div>
+            <div class="zona">
+              <p>DMZ<span>192.168.10.0/24</span></p>
+              <div class="pila">
+                <div class="nodo mio"><b>Web</b><span>Apache y PHP</span></div>
+                <div class="nodo"><b>FTP</b><span>vsftpd</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="hilo"></div>
+            <div class="zona">
+              <p>Intranet<span>192.168.20.0/24</span></p>
+              <div class="pila">
+                <div class="nodo"><b>DNS y DHCP</b><span>dnsmasq</span></div>
+                <div class="nodo"><b>Base de datos</b><span>MySQL</span></div>
+                <div class="nodo mio"><b>Clientes</b><span>Linux y Windows</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>En verde, las máquinas de las que me encargué yo.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="seccion rejilla">
+    <h2>La aplicación</h2>
+    <div class="capturas">
+      <figure><img src="../imagenes/infra-login.png" width="888" height="779" loading="lazy" alt="Formulario de acceso de la aplicación Equipamientos de educación"><figcaption>El formulario de acceso, abierto desde un cliente.</figcaption></figure>
+      <figure><img src="../imagenes/infra-tabla.png" width="892" height="755" loading="lazy" alt="Tabla con 200 equipamientos de educación y un buscador"><figcaption>El listado de 200 equipamientos, con buscador.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Mi parte</h2>
+    <div class="puntos">
+      <div><h3>Servidor web</h3><p>Apache y PHP en la DMZ, con dirección fija y el conector para MySQL.</p></div>
+      <div><h3>Aplicación en PHP</h3><p>Pide usuario y contraseña, consulta la base de datos de la intranet y muestra los resultados en una tabla.</p></div>
+      <div><h3>Cliente Linux</h3><p>Recibe la dirección por DHCP, resuelve nombres con nuestro DNS y entra en el FTP de la DMZ.</p></div>
+      <div><h3>Cliente Windows</h3><p>Configurado en la misma intranet, también con dirección por DHCP.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Cómo se comunican las redes</h2>
+    <div class="puntos">
+      <div><h3>Hacia internet</h3><p>Las dos redes salen por el router, que hace NAT con iptables.</p></div>
+      <div><h3>De la DMZ a la intranet</h3><p>El servidor web se conecta a MySQL para leer los datos.</p></div>
+      <div><h3>Lo que queda por hacer</h3><p>Revisar las reglas del firewall para limitar qué conexiones se permiten entre las dos zonas.</p></div>
+    </div>
+  </section>
+
+  <p class="volver"><a href="../index.html">Ver todos los proyectos</a></p>
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <p>Faiver Salas</p>
+    <nav aria-label="Pie">
+      <a href="../contacto.html">Contacto</a>
+      <a href="https://github.com/sesky12jr">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/proyectos.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>

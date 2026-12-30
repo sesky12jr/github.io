@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FD Expres, proyecto de Faiver Salas</title>
+  <meta name="description" content="WordPress en Docker con un plugin que responde comentarios usando una IA local.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 0v32' stroke='%23C2540A' stroke-width='6'/%3E%3Cpath d='M12 0v32' stroke='%231B8149' stroke-width='6'/%3E%3Cpath d='M21 0v32' stroke='%231C5DB8' stroke-width='6'/%3E%3Cpath d='M29 0v32' stroke='%2380502F' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="naranja" data-raiz="../">
 
+<header class="barra">
+  <div class="marco">
+    <a class="marca" href="../index.html">Faiver Salas</a>
+    <nav aria-label="Principal">
+      <details class="desplegable">
+        <summary>Proyectos</summary>
+        <div class="panel" data-areas></div>
+      </details>
+      <a href="../contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="marco">
+  <article class="ficha">
+    <div class="par"></div>
+    <div class="cabecera">
+      <h1 class="titulo">FD Expres: un WordPress que responde a&nbsp;los comentarios</h1>
+      <p class="fecha">Noviembre y diciembre de 2026, con Daniel y Elian</p>
+    </div>
+    <div class="rejilla">
+      <div>
+        <div class="texto">
+          <p>Entorno de test para la web de una empresa de paquetería. Nuestro plugin detecta el sentimiento de cada comentario con una IA que corre en el propio servidor y publica una respuesta automática.</p>
+          <p>Todo se levanta con Docker Compose en una sola máquina virtual.</p>
+        </div>
+        <dl class="datos">
+          <div><dt>Hecho con</dt><dd>Docker Compose, Nginx, WordPress, PHP, MariaDB y Ollama</dd></div>
+          <div><dt>Probado en</dt><dd>Máquina virtual Ubuntu 24 en Isard</dd></div>
+        </dl>
+        <a class="repo" href="https://github.com/sesky12jr/fdexpres-ap04">Ver el código en GitHub</a>
+      </div>
+      <figure class="esquema">
+        <div class="nodo"><b>Navegador</b><span>Visitante de la web</span></div>
+        <div class="hilo">HTTP, puerto 80</div>
+        <div class="zona">
+          <p>Red interna de Docker</p>
+          <div class="nodo"><b>Nginx</b><span>Proxy inverso, la única entrada</span></div>
+          <div class="hilo">Puerto 8080</div>
+          <div class="nodo mio"><b>WordPress</b><span>Imagen propia con el plugin FDExpres Sentiment</span></div>
+          <div class="dos">
+            <div><div class="hilo"></div><div class="nodo"><b>MariaDB</b><span>Base de datos</span></div></div>
+            <div><div class="hilo"></div><div class="nodo"><b>Ollama</b><span>IA local, qwen3</span></div></div>
+          </div>
+        </div>
+        <figcaption>El recorrido de una visita. En naranja, la imagen que construimos nosotros.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="seccion rejilla">
+    <h2>Qué pasa cuando alguien comenta</h2>
+    <ol class="pasos">
+      <li><div><b>El plugin guarda el comentario</b><span>Lo copia en una tabla propia, con un máximo de 500 caracteres.</span></div></li>
+      <li><div><b>La IA lo clasifica</b><span>Ollama devuelve una etiqueta de sentimiento, como alegría, malestar o sorpresa.</span></div></li>
+      <li><div><b>La IA redacta una respuesta</b><span>Tiene un límite de 200 caracteres.</span></div></li>
+      <li><div><b>WordPress la publica</b><span>Aparece como respuesta al comentario original.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Cómo está protegido</h2>
+    <div class="puntos">
+      <div><h3>Una sola entrada</h3><p>Solo el proxy publica un puerto. WordPress, la base de datos y la IA quedan en la red interna.</p></div>
+      <div><h3>Sin root</h3><p>El contenedor de WordPress se ejecuta con el usuario www-data, en el puerto 8080.</p></div>
+      <div><h3>Contraseñas fuera de la imagen</h3><p>Se leen de un archivo .env que no se sube a GitHub ni se copia en la imagen.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion rejilla">
+    <h2>Problemas que resolvimos</h2>
+    <div class="puntos">
+      <div><h3>Docker no podía usar el puerto 80</h3><p>En Isard funciona sin root y bloquea los puertos bajos. Lo permitimos con un ajuste de sysctl.</p></div>
+      <div><h3>El proxy se reiniciaba sin parar</h3><p>No encontraba el servicio de WordPress. Se arregla recreando el contenedor del proxy.</p></div>
+      <div><h3>El plugin devolvía un error 404</h3><p>Faltaba descargar el modelo de IA dentro de Ollama.</p></div>
+    </div>
+  </section>
+
+  <p class="volver"><a href="../index.html">Ver todos los proyectos</a></p>
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <p>Faiver Salas</p>
+    <nav aria-label="Pie">
+      <a href="../contacto.html">Contacto</a>
+      <a href="https://github.com/sesky12jr">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/proyectos.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>
